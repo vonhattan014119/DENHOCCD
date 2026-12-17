@@ -33,3 +33,11 @@
 - ESP32-audioI2S công bố GPL-3.0 và yêu cầu PSRAM trên nhánh được đọc. Cần đánh giá phân phối và dung lượng board trước khi chọn. [ESP32-audioI2S](https://github.com/schreibfaul1/ESP32-audioI2S)
 
 Đã đọc README và metadata giấy phép upstream. Chưa chốt phiên bản hay nhập mã, model hoặc dependency bên ngoài.
+
+## Touch-to-Talk bán song công
+
+Phiên chỉ bắt đầu sau thao tác chạm. `voice_session.hpp` là máy trạng thái dùng đồng hồ đơn điệu và token theo pha. Adapter driver phải ngừng capture và báo `CaptureStopped` trước khi xử lý lệnh hoặc cho phát phản hồi. Sau khi audio được dọn và xác nhận bằng `ResourcesReleased`, phiên đợi 300 ms mặc định trước lượt nghe tiếp theo. Thiếu xác nhận dọn tài nguyên sẽ giữ quyền thu/phát ở trạng thái tắt. Nếu dọn tài nguyên bị treo, driver cần báo lỗi và kích hoạt cơ chế khôi phục phù hợp với hệ thống thực.
+
+Audio cảnh báo cục bộ phải lấy quyền phát qua Audio Manager. Adapter đồng bộ tác vụ cần thông báo cảnh báo trước khi bắt đầu phát để hủy phiên đang ghi hoặc ngắt AI và chờ driver xác nhận. Chính sách hiện tại đóng lượt thoại khi có cảnh báo cục bộ. Chạm khi AI đang phát sẽ dừng và dọn luồng, sau đó mở lại microphone trong cùng phiên.
+
+VAD và chuyển đổi INMP441 sang PCM16LE 16 kHz mono thuộc lớp tích hợp. Không dùng wake word, AEC, thu nền hay giảm nhiễu trên ESP32. Các giá trị khởi điểm ở đây chờ xác minh trên thiết bị và không phải số đo thực tế.

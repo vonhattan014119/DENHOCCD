@@ -11,5 +11,9 @@
 | 2 | DMA, FreeRTOS, watchdog, CPU, bộ nhớ, độ trễ và chạy liên tục | Chưa chạy trên ESP32-S3 |
 | 3 | Kiểm tra lệnh có cấu trúc và quét mẫu khóa trong tệp mới | Đã chạy trên workspace, trong phạm vi mô-đun |
 | 3 | TLS, quyền Firebase, bảo vệ dữ liệu âm thanh, kiểm tra dependency, ký APK và firmware | Chưa chạy |
+| 1 | Touch-to-Talk nhiều lượt, ngắt AI, quyền microphone, timeout, callback cũ và tải cao | PASS trên Linux |
+| 1 | Adapter backend, lỗi provider, hủy, timeout và giới hạn dữ liệu | 6 PASS với mock |
+| 2 | 10.000 lượt có clock mô phỏng, bản thường và ASan/UBSan | PASS trên Linux |
+| 3 | Phân tích tĩnh GCC `-fanalyzer` | PASS trên Linux |
 
-Chạy lại bằng `bash voice-core/tests/run.sh` và `VOICE_CORE_SANITIZE=1 bash voice-core/tests/run.sh`. Mỗi lệnh chạy cùng bốn nhóm. Cần đo trên thiết bị trước khi lập báo cáo hiệu năng sản phẩm. Ghi heap tối thiểu, đỉnh PSRAM, stack còn lại từng task, lỗi DMA, độ trễ từng giai đoạn, thời gian phục hồi và reset watchdog.
+Chạy lại bằng `bash voice-core/tests/run.sh` và `VOICE_CORE_SANITIZE=1 bash voice-core/tests/run.sh`. Mỗi lệnh chạy tám nhóm sau khi bổ sung test điều phối. Cần đo trên thiết bị trước khi lập báo cáo hiệu năng sản phẩm. Ghi heap tối thiểu, đỉnh PSRAM, stack còn lại từng task, lỗi DMA, độ trễ từng giai đoạn, thời gian phục hồi và reset watchdog.

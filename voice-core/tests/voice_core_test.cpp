@@ -1,5 +1,6 @@
 #include "../audio_queue.hpp"
 #include "../command_validation.hpp"
+#include "session_tests.hpp"
 
 #include <cassert>
 #include <iostream>
@@ -105,5 +106,9 @@ int main() {
     test_preemption_and_backpressure();
     test_cancel_active_assistant();
     test_command_validation();
-    std::cout << "4 host test groups passed\n";
+    test::test_turns();
+    test::test_cancellations_and_timeouts();
+    test::test_load();
+    test::test_repeated_turns();
+    std::cout << "8 host test groups passed (including 10000 simulated turns)\n";
 }

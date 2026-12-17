@@ -4,4 +4,4 @@
 - Mô-đun Linux chưa nối driver phát, mạng hoặc controller Guardian. Bên tích hợp cần xử lý đầy hàng đợi, vòng đời tài nguyên và sự kiện bất đồng bộ.
 - Chờ pinmap, sơ đồ, thông số loa và thử trên thiết bị. Cần kiểm tra mức âm lượng, độ vọng, mất Internet và nhiễu do tải LED.
 - Chờ cấu hình nhà cung cấp AI và Firebase đã xác thực. Cần xác nhận quyền dữ liệu, TLS, thời hạn phiên, chính sách lưu và giới hạn chi phí.
-- Wake word và giới hạn tài nguyên chưa được xác minh.
+- Ngưỡng tài nguyên, độ trễ âm thanh, VAD và thời gian chờ sau tiếng loa cần đo trên board. Chưa có adapter driver để thực hiện các hành động từ máy trạng thái.
